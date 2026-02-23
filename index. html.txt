@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ember & Stone Studio | Journey Sticks & Stone Hearths</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Elegant Serif + Script Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------------------
+       GLOBAL STYLES
+    ------------------------------ */
+    :root {
+      --bg: #05060a;
+      --bg-soft: #0b0d14;
+      --accent: #f4c06b;
+      --accent-soft: rgba(244, 192, 107, 0.15);
+      --text-main: #f7f4f0;
+      --text-muted: #b9b3aa;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cormorant Garamond", serif;
+      background: radial-gradient(circle at top, #15192a 0, #05060a 55%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 28px 18px 60px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* ------------------------------
+       HEADER
+    ------------------------------ */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .brand-tagline {
+      font-family: "Great Vibes", cursive;
+      font-size: 22px;
+      color: var(--accent);
+      margin-top: -6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    nav a {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      transition: all 0.18s ease-out;
+    }
+
+    nav a:hover {
+      border-color: var(--accent-soft);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-main);
+    }
+
+    /* ------------------------------
+       HERO SECTION
+    ------------------------------ */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 26px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        align-self: flex-end;
+      }
+    }
+
+    .hero-main {
+      padding: 22px 22px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(
+          135deg,
+          rgba(244, 192, 107, 0.08),
+          rgba(244, 192, 107, 0)
+        ),
+        radial-gradient(circle at top left, #1b2135 0, #05060a 55%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 38px);
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #fdf5e6, #f4c06b);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      font-size: 15px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: none;
+      color: inherit;
+      transition: all 0.18s ease-out;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 30% 0, #f4c06b, #b87a2a);
+      color: #1b1306;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-ghost {
+      border-color: var(--accent-soft);
+      color: var(--text-main);
+      background: rgba(5, 6, 10, 0.7);
+    }
+
+    /* ------------------------------
+       SECTIONS
+    ------------------------------ */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* ------------------------------
+       SERVICES
+    ------------------------------ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .service-card {
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at top, #171b27 0, #05060a 60%);
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 16px;
+      font-size: 17px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-title {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .service-meta {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .service-tag {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .service-footer {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-price {
+      color: var(--text-main);
+    }
+
+    /* ------------------------------
+       CONTACT
+    ------------------------------ */
+    .contact-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      background: radial-gradient(circle at top, #181c2a 0, #05060a 60%);
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-details {
+      font-size: 17px;
+      color: var(--text-muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .contact-highlight {
+      font-size: 20px;
+      color: var(--text-main);
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 15px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="brand-name">Ember & Stone Studio</div>
+        <div class="brand-tagline">Birch‑Wood Journey Sticks & Miniature Stone Hearths</div>
+      </div>
+
+      <nav>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-main">
+        <h1 class="hero-title">
+          Hand‑crafted <span>Journey Sticks</span> & glowing stone hearths for everyday magic.
+        </h1>
+
+        <p class="hero-subtitle">
+          Each Journey Stick is carved from birch wood that has already fallen — never taken from a living tree.  
+          Every stone hearth is built from river rock gathered with intention.
+        </p>
+
+        <a href="#contact" class="btn-primary">Request a custom piece</a>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <h2 class="section-title">Services</h2>
+      <p class="section-subtitle">Custom pieces, ready‑made work, and collaborations.</p>
+
+      <div class="services-grid">
+
+        <!-- Journey Sticks -->
+        <article class="service-card">
+          <div class="service-tag">Journey Sticks</div>
+          <h3 class="service-title">Hand‑Carved Birch Journey Stick</h3>
+          <p class="service-meta">Ethically gathered • Already fallen birch wood</p>
+          <p>
+            Each Journey Stick is shaped by hand, following the natural curve and grain of the wood.  
+            Subtle carvings, textures, or symbols can be added based on your story.
+          </p>
+          <p style="margin-top:10px; font-style:italic; color:var(--accent);">
+            All Journey Sticks are hand‑picked from already fallen birch trees — never cut from living wood.
+          </p>
+          <div class="service-footer">
+            <span class="service-price">Starting at $___</span>
+            <span class="service-note">2–4 weeks • pickup or shipping</span>
+          </div>
+        </article>
+
+        <!-- Stone Hearths -->
+        <article class="service-card">
+          <div class="service-tag">Stone Hearths</div>
+          <h3 class="service-title">Miniature River‑Rock Hearth</h3>
+          <p class="service-meta">For tealights or small flames</p>
+          <p>
+            Built from hand‑selected river stones, arranged to cradle a soft flame.  
+            Perfect for desks, altars, or quiet nighttime rituals.
+          </p>
+          <div class="service-footer">
+            <span class="service-price">Starting at $___</span>
+            <span class="service-note">1–3 weeks • custom stone layout</span>
+          </div>
+        </article>
+
+        <!-- Bundles -->
+        <article class="service-card">
+          <div class="service-tag">Bundles</div>
+          <h3 class="service-title">Journey + Hearth Sets</h3>
+          <p class="service-meta">For gifts, milestones, or rituals</p>
+          <p>
+            A curated pairing of a Journey Stick and a stone hearth.  
+            Symbols, initials, or meaningful dates can be woven into the design.
+          </p>
+          <div class="service-footer">
+            <span class="service-price">Custom pricing</span>
+            <span class="service-note">Designed around your story</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">Tell me what you’re dreaming of, and we’ll design it together.</p>
+
+      <div class="contact-card">
+        <div class="contact-details">
+          <div>
+            <div class="contact-highlight">Email</div>
+            <p>tj299911@gmail.com</p>
+          </div>
+
+          <div>
+            <div class="contact-highlight">Location</div>
+            <p>Spokane, Washington • Shipping available</p>
+          </div>
+
+          <div>
+            <div class="contact-highlight">Start your request</div>
+            <p>
+              Send a short note with what you’re drawn to — wood, stone, symbols, or a feeling you want the piece to hold.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>© <span id="year"></span> Ember & Stone Studio</div>
+      <div>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
